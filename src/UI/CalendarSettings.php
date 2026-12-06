@@ -11,8 +11,11 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 final readonly class CalendarSettings
 {
-    public function __construct(private PluginManager $plugins, private SiteConfiguration $site, private TranslatorInterface $translator)
-    {
+    public function __construct(
+        private PluginManager $plugins,
+        private SiteConfiguration $site,
+        private TranslatorInterface $translator,
+    ) {
     }
 
     public function language(): string

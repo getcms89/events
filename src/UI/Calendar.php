@@ -11,12 +11,20 @@ use Cms89\Events\UI\Http\MonthQuery;
 
 final readonly class Calendar
 {
-    public function __construct(private Events $events, private CalendarSettings $settings, private DirectoryOrganizers $organizers)
-    {
+    public function __construct(
+        private Events $events,
+        private CalendarSettings $settings,
+        private DirectoryOrganizers $organizers,
+    ) {
     }
 
-    public function present(MonthQuery $query, string $url, bool $preview = false, bool $showGrid = true, ?string $pageSlug = null): array
-    {
+    public function present(
+        MonthQuery $query,
+        string $url,
+        bool $preview = false,
+        bool $showGrid = true,
+        ?string $pageSlug = null,
+    ): array {
         $timezone = new \DateTimeZone($this->settings->timezone());
         $now = new \DateTimeImmutable('now', $timezone);
         $today = $now->setTime(0, 0);

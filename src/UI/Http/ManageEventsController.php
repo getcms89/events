@@ -61,8 +61,10 @@ final class ManageEventsController extends AbstractController
 
     #[Route('/admin/plugins/events', name: 'admin_events', alias: 'admin_events_index', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function index(Request $request, #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery()): Response
-    {
+    public function index(
+        Request $request,
+        #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery(),
+    ): Response {
         $plugin = $this->plugins->get(EventsPlugin::ID);
         $form = $this->createFormBuilder([...$plugin->settings, 'version' => (string) $plugin->version], ['csrf_token_id' => 'events_settings', 'translation_domain' => false])
             ->add('heading', TextType::class, ['label' => $this->settings->translate('Calendar title'), 'required' => false, 'empty_data' => '', 'constraints' => [new Assert\Length(max: 120)]])
@@ -107,22 +109,28 @@ final class ManageEventsController extends AbstractController
 
     #[Route('/admin/plugins/events/new', name: 'admin_events_new', methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function newEvent(Request $request, #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery()): Response
-    {
+    public function newEvent(
+        Request $request,
+        #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery(),
+    ): Response {
         return $this->edit($request, null, true, listContext: $query->parameters());
     }
 
     #[Route('/admin/plugins/events/{id}/edit', name: 'admin_events_edit', requirements: ['id' => '[a-f0-9]{32}'], methods: ['GET', 'POST'])]
     #[IsGranted('ROLE_ADMIN')]
-    public function adminEdit(Request $request, string $id, #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery()): Response
-    {
+    public function adminEdit(
+        Request $request,
+        string $id,
+        #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery(),
+    ): Response {
         return $this->edit($request, $this->events->find($id) ?? throw $this->createNotFoundException(), true, listContext: $query->parameters());
     }
 
     #[Route('/account/events', name: 'events_mine', methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
-    public function mine(#[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery()): Response
-    {
+    public function mine(
+        #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery(),
+    ): Response {
         $this->ensureEnabled();
         $organizers = $this->directory->owned();
         $counts = array_fill_keys(EventManagementQuery::STATUSES, 0);
@@ -189,8 +197,14 @@ final class ManageEventsController extends AbstractController
     }
 
     /** @param array<string, Organizer> $organizers */
-    private function edit(Request $request, ?Event $event, bool $administrator, array $organizers = [], ?BlockPage $mount = null, array $listContext = []): Response
-    {
+    private function edit(
+        Request $request,
+        ?Event $event,
+        bool $administrator,
+        array $organizers = [],
+        ?BlockPage $mount = null,
+        array $listContext = [],
+    ): Response {
         $pluginContext = $administrator ? $this->list->parameters() : [];
         $listContext += $pluginContext;
         $location = 1 === count($organizers) ? reset($organizers)->address : '';

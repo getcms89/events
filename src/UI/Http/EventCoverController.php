@@ -20,8 +20,14 @@ final class EventCoverController extends AbstractController
 {
     #[Route('/account/events/{id}/cover', name: 'events_owner_cover', requirements: ['id' => '[a-f0-9]{32}'], methods: ['GET'])]
     #[IsGranted('ROLE_USER')]
-    public function __invoke(string $id, Events $events, DirectoryOrganizers $directory, PluginManager $plugins, MediaLibrary $media, ImageVariants $variants): BinaryFileResponse
-    {
+    public function __invoke(
+        string $id,
+        Events $events,
+        DirectoryOrganizers $directory,
+        PluginManager $plugins,
+        MediaLibrary $media,
+        ImageVariants $variants,
+    ): BinaryFileResponse {
         if (!$plugins->isEnabled(EventsPlugin::ID) || null === ($event = $events->find($id))
             || !isset($directory->owned()[$event->organizerReference()])
             || null === ($cover = $event->cover()) || null === ($file = $media->binary($cover->assetId))) {

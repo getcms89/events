@@ -15,8 +15,11 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 #[AutoconfigureTag('app.document_block_renderer')]
 final readonly class CalendarBlockRenderer implements DynamicBlockRenderer
 {
-    public function __construct(private Calendar $calendar, private RequestStack $requests, private UrlGeneratorInterface $urls)
-    {
+    public function __construct(
+        private Calendar $calendar,
+        private RequestStack $requests,
+        private UrlGeneratorInterface $urls,
+    ) {
     }
 
     public function name(): string

@@ -13,8 +13,11 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 #[AutoconfigureTag('app.member_navigation')]
 final readonly class MemberEventsLink implements MemberNavigationProvider
 {
-    public function __construct(private PluginManager $plugins, private DirectoryOrganizers $organizers, private CalendarSettings $settings)
-    {
+    public function __construct(
+        private PluginManager $plugins,
+        private DirectoryOrganizers $organizers,
+        private CalendarSettings $settings,
+    ) {
     }
 
     public function links(): array

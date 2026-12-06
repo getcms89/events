@@ -61,8 +61,12 @@ class Event
     #[ORM\Column]
     private \DateTimeImmutable $updatedAt;
 
-    public function __construct(EventDetails $details, ?string $organizerReference, string $organizerName, EventStatus $status)
-    {
+    public function __construct(
+        EventDetails $details,
+        ?string $organizerReference,
+        string $organizerName,
+        EventStatus $status,
+    ) {
         $this->id = bin2hex(random_bytes(16));
         $this->organizerReference = $organizerReference;
         $this->organizerName = $organizerName;

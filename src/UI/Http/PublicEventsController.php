@@ -22,8 +22,12 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 final class PublicEventsController extends AbstractController
 {
     #[Route('/features/events', name: 'events_index', methods: ['GET'])]
-    public function index(Calendar $calendar, CalendarSettings $settings, PluginManager $plugins, #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] MonthQuery $query = new MonthQuery()): Response
-    {
+    public function index(
+        Calendar $calendar,
+        CalendarSettings $settings,
+        PluginManager $plugins,
+        #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] MonthQuery $query = new MonthQuery(),
+    ): Response {
         if (!$plugins->isEnabled(EventsPlugin::ID)) {
             throw $this->createNotFoundException();
         }
@@ -33,8 +37,14 @@ final class PublicEventsController extends AbstractController
 
     #[Route('/events/{id}', name: 'events_detail', requirements: ['id' => '[a-f0-9]{32}'], methods: ['GET'])]
     #[Route('/{pageSlug}/events/{id}', name: 'events_page_detail', requirements: ['pageSlug' => BlockPage::SLUG, 'id' => '[a-f0-9]{32}'], methods: ['GET'])]
-    public function detail(string $id, Events $events, CalendarSettings $settings, PluginManager $plugins, BlockPages $pages, ?string $pageSlug = null): Response
-    {
+    public function detail(
+        string $id,
+        Events $events,
+        CalendarSettings $settings,
+        PluginManager $plugins,
+        BlockPages $pages,
+        ?string $pageSlug = null,
+    ): Response {
         if (!$plugins->isEnabled(EventsPlugin::ID) || EventStatus::Published !== ($event = $events->find($id))?->status()) {
             throw $this->createNotFoundException();
         }
