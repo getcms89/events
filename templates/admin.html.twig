@@ -1,0 +1,51 @@
+{% extends 'admin/plugin_workspace.html.twig' %}
+{% block title %}{{ 'Events'|trans({}, 'events', language) }}{% endblock %}
+{% block body %}
+    <article class="plugin-workspace" lang="{{ language }}">
+        <header class="page-heading">
+            <div><h1>{{ 'Events'|trans({}, 'events', language) }}</h1></div>
+            <div class="plugin-actions">
+                <a class="button" href="{{ path('admin_events_new', list_context) }}">{{ 'Create an event'|trans({}, 'events', language) }}</a>
+                {% set publicCalendar = placements|first %}
+                {% if plugin.enabled %}<a class="button button-secondary" href="{{ publicCalendar ? publicCalendar.url : path('events_index') }}">{{ 'View calendar'|trans({}, 'events', language) }}</a>{% endif %}
+            </div>
+        </header>
+        {% if not plugin.enabled %}<p class="notice" role="status">{{ 'Events is disabled.'|trans({}, 'events', language) }}</p>{% endif %}
+        <div class="plugin-workspace-grid">
+            <section class="panel" aria-labelledby="events-records">
+                <header class="plugin-panel-heading">
+                    <h2 id="events-records">{{ 'All events'|trans({}, 'events', language) }}</h2>
+                    <span class="status-badge">{{ 'Awaiting review'|trans({}, 'events', language) }} · {{ counts.pending }}</span>
+                </header>
+                <nav class="plugin-filters" aria-label="{{ 'Event status'|trans({}, 'events', language) }}">
+                    {% for status, total in counts %}
+                        <a href="{{ path('admin_events', {status: status, q: filters.q}|merge(plugin_context)) }}"{% if filters.status == status %} aria-current="page"{% endif %}>{{ (status == 'all' ? 'All events' : 'status.' ~ status)|trans({}, 'events', language) }} <small>{{ total }}</small></a>
+                    {% endfor %}
+                </nav>
+                <form class="events-admin-search" action="{{ path('admin_events') }}" method="get" role="search">
+                    {% for key, value in plugin_context.plugins|default({}) %}<input type="hidden" name="plugins[{{ key }}]" value="{{ value }}">{% endfor %}
+                    <input type="hidden" name="status" value="{{ filters.status }}">
+                    <label class="events-search-field"><span>{{ 'Title or organizer'|trans({}, 'events', language) }}</span><input type="search" name="q" value="{{ filters.q }}" maxlength="100"></label>
+                    <button class="button button-secondary" type="submit">{{ 'Search'|trans({}, 'events', language) }}</button>
+                    {% if filters.q|trim != '' %}
+                        <a class="button button-secondary" href="{{ path('admin_events', {status: filters.status}|merge(plugin_context)) }}">{{ 'Clear search'|trans({}, 'events', language) }}</a>
+                    {% endif %}
+                </form>
+                {% if not events and (filters.status != 'all' or filters.q|trim != '') %}
+                    <p class="plugin-placeholder muted">{{ 'No events match these filters.'|trans({}, 'events', language) }}</p>
+                {% else %}
+                    {% include '@Cms89Events/_records.html.twig' with {records: events, editRoute: 'admin_events_edit', recordContext: list_context} %}
+                {% endif %}
+            </section>
+            <section class="panel" aria-labelledby="events-settings">
+                <h2 id="events-settings">{{ 'Calendar settings'|trans({}, 'events', language) }}</h2>
+                {{ form_start(settingsForm) }}
+                    {{ form_widget(settingsForm) }}
+                    <button class="button" type="submit">{{ 'Save settings'|trans({}, 'events', language) }}</button>
+                {{ form_end(settingsForm) }}
+                <p><a class="button button-secondary" href="{{ path('admin_plugin_ai_settings', {pluginId:'events'}|merge(plugin_context)) }}">{{ 'AI moderation settings'|trans({}, 'events', language) }}</a></p>
+                {% include 'admin/_plugin_placements.html.twig' with {placements, language: language} only %}
+            </section>
+        </div>
+    </article>
+{% endblock %}

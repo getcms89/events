@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Cms89\Events\Infrastructure;
+
+use Cms89\Events\Domain\Event;
+use Cms89\Events\Domain\EventStatus;
+use Doctrine\DBAL\Exception\RetryableException;
+use Doctrine\DBAL\LockMode;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\OptimisticLockException;
+use Doctrine\Persistence\ManagerRegistry;
+
+final readonly class Events
+{
+    public function __construct(private EntityManagerInterface $entities, private ManagerRegistry $managers)
+    {
+    }
+
+    public function find(string $id): ?Event
+    {
+        return $this->entities->find(Event::class, $id);
+    }
+
+    /** @phpstan-impure A concurrent edit can change the moderation snapshot. */
+    public function fresh(string $id): ?Event
+    {
+        return $this->entities->getRepository(Event::class)->createQueryBuilder('event')
+            ->where('event.id = :id')->setParameter('id', $id)
+            ->getQuery()->setHint(\Doctrine\ORM\Query::HINT_REFRESH, true)->getOneOrNullResult();
+    }
+
+    /** @return list<Event> */
+    public function forMonth(\DateTimeImmutable $start, \DateTimeImmutable $end): array
+    {
+        $utc = new \DateTimeZone('UTC');
+
+        return $this->entities->getRepository(Event::class)->createQueryBuilder('event')
+            ->where('event.status = :status')
+            ->andWhere('event.startsAt < :end')
+            ->andWhere('(event.startsAt >= :start OR event.endsAt > :start)')
+            ->setParameter('status', EventStatus::Published->value)
+            ->setParameter('start', $start->setTimezone($utc))
+            ->setParameter('end', $end->setTimezone($utc))
+            ->orderBy('event.startsAt', 'ASC')->addOrderBy('event.id', 'ASC')->getQuery()->getResult();
+    }
+
+    /** @param ?list<string> $organizers
+     * @return list<Event>
+     */
+    public function forManagement(?array $organizers = null): array
+    {
+        if ([] === $organizers) {
+            return [];
+        }
+
+        return $this->entities->getRepository(Event::class)->findBy(null === $organizers ? [] : ['organizerReference' => $organizers], ['startsAt' => 'DESC', 'id' => 'ASC']);
+    }
+
+    public function save(Event $event, ?int $expectedVersion, \Closure $update): void
+    {
+        try {
+            $this->entities->getConnection()->transactional(function () use ($event, $expectedVersion, $update): void {
+                if (null !== $expectedVersion) {
+                    $this->entities->refresh($event, LockMode::PESSIMISTIC_WRITE);
+                    $this->entities->lock($event, LockMode::OPTIMISTIC, $expectedVersion);
+                }
+                $update();
+                if (null === $expectedVersion) {
+                    $this->entities->persist($event);
+                }
+                $this->entities->flush();
+            });
+        } catch (OptimisticLockException|RetryableException $conflict) {
+            if (!$this->entities->isOpen()) {
+                $this->managers->resetManager();
+            }
+
+            throw $conflict;
+        }
+    }
+}

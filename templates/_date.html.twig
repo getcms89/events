@@ -1,0 +1,2 @@
+{% set unknown = timeUnconfirmed|default(false) %}
+<time datetime="{{ instant|date(unknown ? 'Y-m-d' : 'c', timezone) }}">{{ instant|date('j', timezone) }} {{ ('month.' ~ instant|date('n', timezone))|trans({}, 'events', language) }} {{ instant|date('Y', timezone) }}{% if not unknown %} · {{ instant|date(language == 'fr' ? 'H:i' : 'g:i A', timezone) }}{% endif %}</time>{% if unknown %} · {{ 'Time to be confirmed'|trans({}, 'events', language) }}{% endif %}

@@ -1,0 +1,231 @@
+.events-calendar {
+    margin-block: clamp(24px, 4vw, 46px);
+    padding: clamp(12px, 2.4vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--white);
+    color: var(--ink);
+    scroll-margin-top: 20px;
+}
+.events-calendar-header, .events-month-nav, .events-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.events-calendar-header { justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.events-month-nav a.button { min-height: 44px; min-width: 44px; padding: 8px; }
+.events-month { padding: clamp(5px, 1.2vw, 12px); border-radius: 12px; background: var(--sage); }
+.events-weekdays, .events-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(2px, .6vw, 8px);
+    text-align: center;
+}
+.events-weekdays { margin-bottom: 5px; font-size: clamp(.67rem, 1.7vw, .91rem); font-weight: 700; }
+.events-calendar ol.events-days { margin: 0; padding: 0; list-style: none; }
+.events-days .events-day {
+    min-width: 0;
+    min-height: clamp(31px, 4vw, 53px);
+    margin: 0;
+    border-radius: 6px;
+    background: var(--white);
+    font-size: clamp(.84rem, 2.1vw, 1.07rem);
+    font-variant-numeric: tabular-nums;
+}
+.events-days .events-day-blank { background: transparent; }
+.events-day :is(a, span) {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: inherit;
+    text-decoration: none;
+}
+.events-days .events-day-scheduled a { background: var(--sun, var(--green)); color: var(--sun-ink, var(--ink)); font-weight: 800; }
+.events-day-scheduled a:hover { text-decoration: underline; }
+.events-day small {
+    display: grid;
+    min-width: 19px;
+    min-height: 19px;
+    place-items: center;
+    padding-inline: 2px;
+    border-radius: 20px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: .68rem;
+    line-height: 1;
+}
+.events-days .events-day-today { outline: 1px solid var(--green); outline-offset: -1px; }
+.events-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; margin-top: 18px; }
+.events-card {
+    display: grid;
+    grid-template-columns: minmax(66px, .24fr) minmax(0, 1fr);
+    gap: clamp(10px, 2vw, 18px);
+    align-items: start;
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    scroll-margin-top: 20px;
+}
+.events-card:target { outline: 2px solid var(--green); outline-offset: 2px; }
+.events-date {
+    display: grid;
+    min-height: 69px;
+    align-content: center;
+    padding: 5px;
+    border-radius: 8px;
+    background: var(--sage);
+    text-align: center;
+    font-size: .8rem;
+}
+.events-date strong { font-size: 1.68rem; line-height: 1; }
+.events-card-copy { min-width: 0; overflow-wrap: anywhere; }
+.events-card-copy :is(p, h3) { margin: 0; }
+.events-card-copy :is(p, h3) + :is(p, h3) { margin-top: 4px; }
+.events-card-copy h3 { font-size: clamp(1.17rem, 2.45vw, 1.7rem); line-height: 1.15; }
+.events-card-copy h3 a { text-decoration: none; }
+.events-card-copy h3 a:hover { text-decoration: underline; }
+.events-organizer { color: var(--muted); font-size: .84rem; font-weight: 720; }
+.events-calendar .events-empty { margin: 16px 0 0; padding: 12px; border-left: 3px solid var(--sun, var(--green)); }
+.events-page { margin-block: 24px clamp(36px, 5vw, 70px); }
+.events-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+    grid-template-areas: "story info";
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: start;
+    margin-block: 1.2rem clamp(2.5rem, 5vw, 4rem);
+}
+.events-detail-story { grid-area: story; min-width: 0; }
+.events-detail-description, .events-detail-info, .events-form {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.events-detail-description {
+    max-width: 68ch;
+    white-space: pre-wrap;
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.65;
+}
+.events-detail-info, .events-form {
+    padding: clamp(1rem, 2.4vw, 1.6rem);
+    border: 1px solid var(--line);
+    border-radius: var(--theme-radius, .8rem);
+    background: var(--white);
+}
+.events-detail-info { grid-area: info; }
+.events-detail-info h2 {
+    margin: 0 0 .85rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(1.125rem, 2vw, 1.35rem);
+}
+.events-detail-info dl { margin: 0; }
+.events-detail-info dt { font-weight: 720; }
+.events-detail-info dd { margin: .15rem 0 .9rem; }
+.events-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.events-detail-actions .button { max-width: 100%; }
+.events-form { max-width: 760px; }
+.events-form-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.events-form-actions { margin-top: 14px; }
+.events-records { padding: 0; list-style: none; }
+.events-records > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.events-records a { font-weight: 720; }
+.events-status { padding: 2px 8px; border-radius: 5px; background: var(--sage); }
+
+@media (max-width: 700px) {
+    .events-detail { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "story"; }
+    .events-form-dates { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+    .events-day small { display: none; }
+}
+
+.events-discovery { display: grid; align-items: start; gap: clamp(18px, 3vw, 34px); }
+.events-discovery--calendar { grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr); }
+.events-results { min-width: 0; }
+.events-calendar-header { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.events-periods { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.events-calendar .events-periods a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+.events-calendar .events-periods a:hover { background: var(--sage); }
+.events-calendar .events-periods a[aria-current] { background: var(--sun, var(--sage)); }
+.rich-document .events-calendar .events-submit.button { color: var(--paper); }
+.events-search { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 0 0 20px; }
+.events-search-field { display: grid; flex: 1 1 185px; gap: 4px; min-width: 0; }
+.events-search-field span { font-size: .88rem; font-weight: 700; }
+.events-search-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    color: var(--ink);
+    background: var(--paper);
+    font: inherit;
+}
+.events-results-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+.events-calendar .events-results-heading h2 { margin: 0; font-size: clamp(1.45rem, 2.5vw, 2rem); }
+.events-calendar-side { min-width: 0; align-self: start; padding: 13px; border: 1px solid var(--line); border-radius: 13px; }
+.events-month-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.events-calendar .events-month-heading h2 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.6rem); }
+.events-month-heading .events-month-nav a.button { min-height: 40px; min-width: 40px; }
+.events-calendar-side .events-day { min-height: clamp(28px, 3.4vw, 43px); }
+.events-list { grid-template-columns: minmax(0, 1fr); }
+.events-card { grid-template-columns: minmax(68px, .19fr) minmax(0, 1fr); }
+.events-card .events-excerpt { color: var(--muted); font-size: .95rem; }
+.events-card .events-card-when { font-size: .88rem; font-weight: 640; }
+.events-card .events-organizer { font-size: .78rem; }
+.events-calendar .events-empty { background: var(--sage); border-radius: 4px; }
+
+@media (max-width: 960px) {
+    .events-discovery--calendar { grid-template-columns: minmax(0, 1fr); }
+    .events-calendar-side { width: min(100%, 550px); }
+}
+@media (max-width: 480px) {
+    .events-calendar .events-periods a { padding-inline: 8px; font-size: .85rem; }
+}
+
+.events-admin-search { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; margin-bottom: 14px; }
+.plugin-workspace .events-admin-search > .button { margin: 0; min-height: 44px; }
+.events-admin-search .events-search-field { flex-basis: 210px; }
+
+.events-workspace-form { margin: 0; }
+.events-workspace-form .events-form-actions > .button { min-height: 44px; }
+.plugin-workspace [data-event-status=pending] { background: #fae7ad; color: #422f0f; }
+
+.events-calendar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.events-card--covered { grid-template-columns: minmax(68px, .19fr) minmax(0, 1fr) clamp(4.5rem, 11vw, 8rem); }
+.events-card-image { align-self: stretch; position: relative; min-height: 4.5rem; border-radius: 7px; overflow: hidden; background: var(--sage); }
+.events-card-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.events-cover { margin: 0 0 1.15rem; overflow: hidden; border-radius: var(--theme-radius, .8rem); background: var(--sage); }
+.events-cover img { display: block; width: 100%; max-height: 32rem; object-fit: contain; }
+.events-cover-field { min-width: 0; margin: 1.25rem 0 0; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; }
+.events-cover-field legend { font-weight: 720; }
+.events-cover-field p { margin-top: 0; }
+.events-cover-preview { display: block; max-width: 100%; max-height: 13rem; margin-bottom: .85rem; border-radius: .45rem; }
+.events-proposal-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .85rem; }
+.events-proposal-paths > section { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--line); border-radius: .75rem; background: var(--white); }
+.events-page .events-proposal-paths h2 { margin-top: 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); }
+.events-screen-back { margin-block: 0 1.1rem; }
+.events-proposal-paths .text-link { display: inline-block; margin: .55rem; }
+.events-account-status { margin-block: 1.3rem .85rem; }
+.events-account-status a { display: inline-flex; gap: .35rem; padding: .38rem .55rem; border: 1px solid var(--line); border-radius: .42rem; }
+.events-account-status a[aria-current] { background: var(--sage); font-weight: 700; }
+.events-account-status small { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 500px) {
+    .events-card--covered { grid-template-columns: minmax(57px, .19fr) minmax(0, 1fr); }
+    .events-card-image { grid-column: 2; aspect-ratio: 2.4; max-height: 8rem; }
+}

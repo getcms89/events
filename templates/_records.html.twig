@@ -1,0 +1,26 @@
+{% if records %}
+    <ul class="{{ editRoute == 'admin_events_edit' ? 'plugin-records' : 'events-records' }}">
+        {% for event in records %}
+            <li>
+                {% if editRoute == 'events_edit' and event.status.value == 'cancelled' %}
+                    <strong class="plugin-record-title">{{ event.details.title }}</strong>
+                {% else %}
+                    <a class="plugin-record-title" href="{{ path(editRoute, {id: event.id}|merge(recordContext|default(plugin_context|default({})))) }}">{{ event.details.title }}</a>
+                {% endif %}
+                <div class="plugin-record-meta">
+                    <span class="muted">{{ event.organizerName }}</span>
+                    {% include '@Cms89Events/_date.html.twig' with {instant: event.details.startsAt, timeUnconfirmed: event.details.timeUnconfirmed} %}
+                    <span class="status-badge" data-event-status="{{ event.status.value }}">{{ ('status.' ~ event.status.value)|trans({}, 'events', language) }}</span>
+                    {% if editRoute == 'events_edit' and event.status.value == 'published' %}
+                        <a class="text-link" href="{{ path('events_detail', {id: event.id}) }}">{{ 'View published event'|trans({}, 'events', language) }}</a>
+                    {% endif %}
+                    {% if editRoute == 'admin_events_edit' and event.status.value == 'pending' %}
+                        <a class="button button-secondary button-small" href="{{ path(editRoute, {id: event.id}|merge(recordContext|default({}))) }}">{{ 'Review event'|trans({}, 'events', language) }}</a>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="muted">{{ 'No events here yet.'|trans({}, 'events', language) }}</p>
+{% endif %}

@@ -1,0 +1,25 @@
+{% extends 'public_base.html.twig' %}
+{% block title %}{{ 'My events'|trans({}, 'events', language) }}{% endblock %}
+{% block body %}
+    <section class="reading events-page" lang="{{ language }}">
+        <header class="article-header">
+            <a class="text-link" href="{{ calendarUrl }}#events-calendar">{{ 'Back to calendar'|trans({}, 'events', language) }}</a>
+            <h1>{{ 'My events'|trans({}, 'events', language) }}</h1>
+            {% if can_submit %}
+                <p>{{ 'Follow the publication status of events for your businesses.'|trans({}, 'events', language) }}</p>
+                <a class="button" href="{{ path('events_new') }}">{{ 'Propose an event'|trans({}, 'events', language) }}</a>
+            {% endif %}
+        </header>
+        {% if can_submit %}
+            <nav class="events-periods events-account-status" aria-label="{{ 'Event status'|trans({}, 'events', language) }}">
+                {% for status, total in counts %}
+                    <a href="{{ path('events_mine', status == 'all' ? {} : {status}) }}"{% if selected == status %} aria-current="page"{% endif %}>{{ (status == 'all' ? 'All events' : 'status.' ~ status)|trans({}, 'events', language) }} <small>{{ total }}</small></a>
+                {% endfor %}
+            </nav>
+            {% include '@Cms89Events/_records.html.twig' with {records: events, editRoute: 'events_edit'} %}
+        {% else %}
+            <p>{{ 'Your account has no published businesses eligible to submit events.'|trans({}, 'events', language) }}</p>
+            <a class="button button-secondary" href="{{ path('events_participate') }}">{{ 'How to propose an event'|trans({}, 'events', language) }}</a>
+        {% endif %}
+    </section>
+{% endblock %}

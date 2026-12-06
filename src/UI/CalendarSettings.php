@@ -1,0 +1,44 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Cms89\Events\UI;
+
+use App\Plugins\Contracts\PluginManager;
+use App\Site\Contracts\SiteConfiguration;
+use Cms89\Events\EventsPlugin;
+use Symfony\Contracts\Translation\TranslatorInterface;
+
+final readonly class CalendarSettings
+{
+    public function __construct(private PluginManager $plugins, private SiteConfiguration $site, private TranslatorInterface $translator)
+    {
+    }
+
+    public function language(): string
+    {
+        return $this->plugins->settings(EventsPlugin::ID)['language'];
+    }
+
+    public function timezone(): string
+    {
+        return $this->plugins->settings(EventsPlugin::ID)['timezone'];
+    }
+
+    public function heading(): string
+    {
+        return $this->plugins->settings(EventsPlugin::ID)['heading'] ?: $this->translate('Events');
+    }
+
+    public function organizer(): string
+    {
+        $configured = $this->plugins->settings(EventsPlugin::ID)['organizer'];
+
+        return $configured ?: mb_substr($this->site->get()->identity['name'], 0, 160);
+    }
+
+    public function translate(string $message): string
+    {
+        return $this->translator->trans($message, domain: 'events', locale: $this->language());
+    }
+}
