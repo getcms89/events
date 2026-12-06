@@ -5,7 +5,7 @@
 {% block page_styles %}
     {% if administrator %}
         {{ parent() }}
-        <link rel="stylesheet" href="{{ app.request.basePath }}/editor/editor.css?v={{ editor_asset_version() }}">
+        <link rel="stylesheet" href="{{ asset('editor/editor.css') }}">
     {% endif %}
 {% endblock %}
 {% block body %}
@@ -101,6 +101,6 @@
             urls: {home: path('app_home')}
         }, {backLink: '', header: header, content: content}, fallback) }}
     {% endif %}
-    <script type="module" src="{{ app.request.basePath }}/bundles/cms89events/schedule.js?v=1"></script>
-    {% if administrator %}<script type="module" src="{{ app.request.basePath }}/editor/editor.js?v={{ editor_asset_version() }}"></script>{% endif %}
+    <script type="module" src="{{ asset('bundles/cms89events/schedule.js') }}"></script>
+    {% if administrator %}<script type="module" src="{{ asset('editor/editor.js') }}"></script>{% endif %}
 {% endblock %}
