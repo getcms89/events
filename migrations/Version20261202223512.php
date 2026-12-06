@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\Events\Migrations;
 
+use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
@@ -17,6 +18,9 @@ final class Version20261202223512 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        if (!$this->platform instanceof SQLitePlatform) {
+            return; // Other databases get this schema from the baseline migration.
+        }
         $table = $schema->createTable('plugin_events');
         $table->addColumn('id', Types::STRING, ['length' => 32]);
         $table->addColumn('organizer_reference', Types::STRING, ['length' => 32, 'notnull' => false]);
@@ -37,6 +41,9 @@ final class Version20261202223512 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
+        if (!$this->platform instanceof SQLitePlatform) {
+            return; // Other databases get this schema from the baseline migration.
+        }
         $schema->dropTable('plugin_events');
     }
 }
