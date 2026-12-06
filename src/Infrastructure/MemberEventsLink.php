@@ -6,8 +6,9 @@ namespace Cms89\Events\Infrastructure;
 
 use App\Identity\Contracts\MemberNavigationProvider;
 use App\Plugins\Contracts\PluginManager;
+use Cms89\Events\Application\CalendarSettings;
+use Cms89\Events\Application\DirectoryOrganizers;
 use Cms89\Events\EventsPlugin;
-use Cms89\Events\UI\CalendarSettings;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('app.member_navigation')]

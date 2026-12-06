@@ -5,14 +5,18 @@ declare(strict_types=1);
 namespace Cms89\Events\Infrastructure;
 
 use Cms89\Events\Domain\Event;
+use Cms89\Events\Domain\EventConflict;
+use Cms89\Events\Domain\Events;
 use Cms89\Events\Domain\EventStatus;
 use Doctrine\DBAL\Exception\RetryableException;
 use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\OptimisticLockException;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\DependencyInjection\Attribute\AsAlias;
 
-final readonly class Events
+#[AsAlias(Events::class)]
+final readonly class DoctrineEvents implements Events
 {
     public function __construct(private EntityManagerInterface $entities, private ManagerRegistry $managers)
     {
@@ -77,7 +81,7 @@ final readonly class Events
                 $this->managers->resetManager();
             }
 
-            throw $conflict;
+            throw new EventConflict('This event changed. Reload before editing again.', previous: $conflict);
         }
     }
 }

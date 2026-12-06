@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cms89\Events\UI\Http;
+namespace Cms89\Events\Application;
 
 use Symfony\Component\Validator\Constraints as Assert;
 

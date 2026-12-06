@@ -15,11 +15,9 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 #[AutoconfigureTag('app.editor_block_provider')]
 final readonly class CalendarBlock implements DynamicBlockType, EditorBlockProvider, PluginContribution
 {
-    public const string NAME = 'events.calendar';
-
     public function name(): string
     {
-        return self::NAME;
+        return EventsPlugin::CALENDAR_BLOCK;
     }
 
     public function pluginId(): string

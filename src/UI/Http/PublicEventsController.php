@@ -7,12 +7,12 @@ namespace Cms89\Events\UI\Http;
 use App\Content\Contracts\BlockPage;
 use App\Content\Contracts\BlockPages;
 use App\Plugins\Contracts\PluginManager;
+use Cms89\Events\Application\Calendar;
+use Cms89\Events\Application\CalendarSettings;
+use Cms89\Events\Application\MonthQuery;
+use Cms89\Events\Domain\Events;
 use Cms89\Events\Domain\EventStatus;
 use Cms89\Events\EventsPlugin;
-use Cms89\Events\Infrastructure\CalendarBlock;
-use Cms89\Events\Infrastructure\Events;
-use Cms89\Events\UI\Calendar;
-use Cms89\Events\UI\CalendarSettings;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryString;
@@ -49,7 +49,7 @@ final class PublicEventsController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        $mount = null === $pageSlug ? null : ($pages->mount($pageSlug, CalendarBlock::NAME) ?? throw $this->createNotFoundException());
+        $mount = null === $pageSlug ? null : ($pages->mount($pageSlug, EventsPlugin::CALENDAR_BLOCK) ?? throw $this->createNotFoundException());
         $calendarUrl = $mount->url ?? $this->generateUrl('events_index');
         $canonical = null === $mount
             ? $this->generateUrl('events_detail', ['id' => $id], UrlGeneratorInterface::ABSOLUTE_URL)

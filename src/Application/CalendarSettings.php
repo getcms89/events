@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cms89\Events\UI;
+namespace Cms89\Events\Application;
 
 use App\Plugins\Contracts\PluginManager;
 use App\Site\Contracts\SiteConfiguration;

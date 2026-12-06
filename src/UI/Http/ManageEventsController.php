@@ -11,27 +11,22 @@ use App\Plugins\Contracts\PluginConflict;
 use App\Plugins\Contracts\PluginListContext;
 use App\Plugins\Contracts\PluginManager;
 use App\Shared\Error\UserFacingError;
+use Cms89\Events\Application\CalendarSettings;
+use Cms89\Events\Application\DirectoryOrganizers;
 use Cms89\Events\Application\EventCoverMedia;
 use Cms89\Events\Domain\Event;
+use Cms89\Events\Domain\EventConflict;
 use Cms89\Events\Domain\EventCover;
 use Cms89\Events\Domain\EventDetails;
+use Cms89\Events\Domain\Events;
 use Cms89\Events\Domain\EventStatus;
 use Cms89\Events\Domain\Organizer;
 use Cms89\Events\EventsPlugin;
-use Cms89\Events\Infrastructure\CalendarBlock;
-use Cms89\Events\Infrastructure\DirectoryOrganizers;
-use Cms89\Events\Infrastructure\Events;
-use Cms89\Events\UI\CalendarSettings;
+use Cms89\Events\UI\CalendarSettingsForm;
 use Cms89\Events\UI\EventForm;
-use Doctrine\DBAL\Exception\RetryableException;
-use Doctrine\ORM\OptimisticLockException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Form\ClickableInterface;
-use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
-use Symfony\Component\Form\Extension\Core\Type\HiddenType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
-use Symfony\Component\Form\Extension\Core\Type\TimezoneType;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
@@ -42,7 +37,6 @@ use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Symfony\Component\Validator\Constraints as Assert;
 
 final class ManageEventsController extends AbstractController
 {
@@ -66,13 +60,7 @@ final class ManageEventsController extends AbstractController
         #[MapQueryString(validationFailedStatusCode: Response::HTTP_BAD_REQUEST)] EventManagementQuery $query = new EventManagementQuery(),
     ): Response {
         $plugin = $this->plugins->get(EventsPlugin::ID);
-        $form = $this->createFormBuilder([...$plugin->settings, 'version' => (string) $plugin->version], ['csrf_token_id' => 'events_settings', 'translation_domain' => false])
-            ->add('heading', TextType::class, ['label' => $this->settings->translate('Calendar title'), 'required' => false, 'empty_data' => '', 'constraints' => [new Assert\Length(max: 120)]])
-            ->add('organizer', TextType::class, ['label' => $this->settings->translate('Default organizer'), 'required' => false, 'empty_data' => '', 'constraints' => [new Assert\Length(max: 120)]])
-            ->add('language', ChoiceType::class, ['label' => $this->settings->translate('Language'), 'choices' => ['English' => 'en', 'Français' => 'fr'], 'choice_translation_domain' => false])
-            ->add('timezone', TimezoneType::class, ['label' => $this->settings->translate('Time zone')])
-            ->add('version', HiddenType::class, ['constraints' => [new Assert\NotBlank(), new Assert\Regex('/\A\d{1,9}\z/D')]])
-            ->getForm()->handleRequest($request);
+        $form = $this->createForm(CalendarSettingsForm::class, [...$plugin->settings, 'version' => (string) $plugin->version])->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             try {
@@ -101,7 +89,7 @@ final class ManageEventsController extends AbstractController
         usort($records, static fn (Event $a, Event $b): int => (EventStatus::Pending === $b->status()) <=> (EventStatus::Pending === $a->status()));
 
         return $this->render('@Cms89Events/admin.html.twig', $this->view() + [
-            'plugin' => $plugin, 'plugin_context' => $this->list->parameters(), 'placements' => $this->pages->placements(CalendarBlock::NAME),
+            'plugin' => $plugin, 'plugin_context' => $this->list->parameters(), 'placements' => $this->pages->placements(EventsPlugin::CALENDAR_BLOCK),
             'settingsForm' => $form->createView(), 'events' => $records, 'counts' => $counts, 'filters' => $query,
             'list_context' => $query->parameters() + $this->list->parameters(),
         ], new Response(status: $form->isSubmitted() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));
@@ -250,7 +238,7 @@ final class ManageEventsController extends AbstractController
                 $this->addFlash('success', $this->settings->translate($message));
 
                 return $this->redirectToRoute($administrator ? 'admin_events' : 'events_mine', $listContext, status: Response::HTTP_SEE_OTHER);
-            } catch (OptimisticLockException|RetryableException) {
+            } catch (EventConflict) {
                 $responseStatus = Response::HTTP_CONFLICT;
                 $form->addError(new FormError($this->settings->translate('This event changed. Reload before editing again.')));
             } catch (UserFacingError $error) {
@@ -309,7 +297,7 @@ final class ManageEventsController extends AbstractController
 
     private function mount(?string $pageSlug): ?BlockPage
     {
-        return null === $pageSlug ? null : ($this->pages->mount($pageSlug, CalendarBlock::NAME) ?? throw $this->createNotFoundException());
+        return null === $pageSlug ? null : ($this->pages->mount($pageSlug, EventsPlugin::CALENDAR_BLOCK) ?? throw $this->createNotFoundException());
     }
 
     private function ensureEnabled(): void
@@ -328,7 +316,7 @@ final class ManageEventsController extends AbstractController
 
     private function calendarUrl(): string
     {
-        return $this->pages->placements(CalendarBlock::NAME)[0]->url ?? $this->generateUrl('events_index');
+        return $this->pages->placements(EventsPlugin::CALENDAR_BLOCK)[0]->url ?? $this->generateUrl('events_index');
     }
 
     /** @return list<array{label: string, url: string}> */

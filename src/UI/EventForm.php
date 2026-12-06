@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\Events\UI;
 
+use Cms89\Events\Application\CalendarSettings;
 use Cms89\Events\Domain\EventCover;
 use Cms89\Events\Domain\EventDetails;
 use Cms89\Events\Domain\EventStatus;

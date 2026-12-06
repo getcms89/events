@@ -14,6 +14,7 @@ use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 final readonly class EventsPlugin implements PluginProvider
 {
     public const string ID = 'events';
+    public const string CALENDAR_BLOCK = 'events.calendar';
 
     public function definition(): PluginDefinition
     {

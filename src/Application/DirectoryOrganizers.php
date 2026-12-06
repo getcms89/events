@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Cms89\Events\Infrastructure;
+namespace Cms89\Events\Application;
 
 use App\Identity\Contracts\ActiveAccounts;
 use App\Identity\Contracts\CurrentIdentity;

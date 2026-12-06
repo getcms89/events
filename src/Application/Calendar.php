@@ -2,12 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Cms89\Events\UI;
+namespace Cms89\Events\Application;
 
 use Cms89\Events\Domain\Event;
-use Cms89\Events\Infrastructure\DirectoryOrganizers;
-use Cms89\Events\Infrastructure\Events;
-use Cms89\Events\UI\Http\MonthQuery;
+use Cms89\Events\Domain\Events;
 
 final readonly class Calendar
 {
@@ -18,6 +16,7 @@ final readonly class Calendar
     ) {
     }
 
+    /** @return array<string, mixed> Template variables for the calendar. */
     public function present(
         MonthQuery $query,
         string $url,
