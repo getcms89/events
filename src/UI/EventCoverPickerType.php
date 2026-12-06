@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\Events\UI;
 
+use App\Shared\Error\UserFacingError;
 use Cms89\Events\Domain\EventCover;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
@@ -42,7 +43,7 @@ final class EventCoverPickerType extends AbstractType
                     }
 
                     return new EventCover($matches[1], $value['alt']);
-                } catch (\JsonException|\DomainException $error) {
+                } catch (\JsonException|UserFacingError $error) {
                     throw new TransformationFailedException('Choose an image from the CMS media library.', 0, $error);
                 }
             },

@@ -10,6 +10,7 @@ use App\Identity\Contracts\CurrentIdentity;
 use App\Plugins\Contracts\PluginConflict;
 use App\Plugins\Contracts\PluginListContext;
 use App\Plugins\Contracts\PluginManager;
+use App\Shared\Error\UserFacingError;
 use Cms89\Events\Application\EventCoverMedia;
 use Cms89\Events\Domain\Event;
 use Cms89\Events\Domain\EventCover;
@@ -78,7 +79,7 @@ final class ManageEventsController extends AbstractController
                 $this->addFlash('success', $this->settings->translate('Calendar settings saved.'));
 
                 return $this->redirectToRoute('admin_events', $query->parameters() + $this->list->parameters(), status: Response::HTTP_SEE_OTHER);
-            } catch (PluginConflict|\DomainException $error) {
+            } catch (PluginConflict|UserFacingError $error) {
                 $form->addError(new FormError($error->getMessage()));
             }
         }
@@ -238,7 +239,7 @@ final class ManageEventsController extends AbstractController
             } catch (OptimisticLockException|RetryableException) {
                 $responseStatus = Response::HTTP_CONFLICT;
                 $form->addError(new FormError($this->settings->translate('This event changed. Reload before editing again.')));
-            } catch (\DomainException $error) {
+            } catch (UserFacingError $error) {
                 $form->addError(new FormError($this->settings->translate($error->getMessage())));
             }
         }

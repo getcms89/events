@@ -7,6 +7,7 @@ namespace Cms89\Events\UI\Http;
 use App\Media\Contracts\ImageVariants;
 use App\Media\Contracts\MediaLibrary;
 use App\Plugins\Contracts\PluginManager;
+use App\Shared\Error\UserFacingError;
 use Cms89\Events\EventsPlugin;
 use Cms89\Events\Infrastructure\DirectoryOrganizers;
 use Cms89\Events\Infrastructure\Events;
@@ -28,7 +29,7 @@ final class EventCoverController extends AbstractController
         }
         try {
             $file = $variants->get($file, 640);
-        } catch (\DomainException) {
+        } catch (UserFacingError) {
             // Serve the already-authorized original when a variant cannot be generated.
         }
 

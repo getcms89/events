@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Cms89\Events\Application;
 
 use App\Media\Contracts\MediaLibrary;
+use App\Shared\Error\UserFacingError;
 use Cms89\Events\Domain\EventCover;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -26,7 +27,7 @@ final readonly class EventCoverMedia
         if (null !== $candidate && $candidate->assetId !== $current?->assetId) {
             $asset = $this->media->find($candidate->assetId);
             if (null === $asset || 'image' !== $asset->kind || $asset->archived || null === $this->media->binary($candidate->assetId)) {
-                throw new \DomainException('Choose an available image from the media library.');
+                throw new UserFacingError('Choose an available image from the media library.');
             }
         }
 

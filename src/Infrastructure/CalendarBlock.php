@@ -7,6 +7,7 @@ namespace Cms89\Events\Infrastructure;
 use App\Content\Contracts\DynamicBlockType;
 use App\Content\Contracts\EditorBlockProvider;
 use App\Plugins\Contracts\PluginContribution;
+use App\Shared\Error\UserFacingError;
 use Cms89\Events\EventsPlugin;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
@@ -35,7 +36,7 @@ final readonly class CalendarBlock implements DynamicBlockType, EditorBlockProvi
     {
         $defaults = ['showGrid' => true];
         if ([] !== array_diff_key($settings, $defaults) || !is_bool(($settings + $defaults)['showGrid'])) {
-            throw new \DomainException('Use valid calendar block settings.');
+            throw new UserFacingError('Use valid calendar block settings.');
         }
 
         return $settings + $defaults;

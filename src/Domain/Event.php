@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\Events\Domain;
 
+use App\Shared\Error\UserFacingError;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -74,7 +75,7 @@ class Event
         $this->title = $details->title;
         $this->description = $details->description;
         $this->location = $details->location;
-        $this->startsAt = ($details->startsAt ?? throw new \DomainException('Choose an event start date.'))->setTimezone($utc);
+        $this->startsAt = ($details->startsAt ?? throw new UserFacingError('Choose an event start date.'))->setTimezone($utc);
         $this->timeUnconfirmed = $details->timeUnconfirmed;
         $this->endsAt = $this->timeUnconfirmed ? null : $details->endsAt?->setTimezone($utc);
         $this->url = $details->url;

@@ -7,6 +7,7 @@ namespace Cms89\Events;
 use App\Plugins\Contracts\AiModerationSettings;
 use App\Plugins\Contracts\PluginDefinition;
 use App\Plugins\Contracts\PluginProvider;
+use App\Shared\Error\UserFacingError;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('cms89.plugin')]
@@ -19,7 +20,7 @@ final readonly class EventsPlugin implements PluginProvider
         return new PluginDefinition(
             id: self::ID,
             name: 'Events',
-            version: '1.5.1',
+            version: '1.6.0',
             description: 'Publish an illustrated event calendar and review proposals from directory owners.',
             settingsRoute: 'admin_events',
             stylesheets: ['bundles/cms89events/events.css'],
@@ -30,17 +31,17 @@ final readonly class EventsPlugin implements PluginProvider
     {
         $defaults = ['heading' => '', 'organizer' => '', 'language' => 'en', 'timezone' => 'UTC'] + AiModerationSettings::DEFAULTS;
         if ([] !== array_diff_key($settings, $defaults)) {
-            throw new \DomainException('Choose valid event calendar settings.');
+            throw new UserFacingError('Choose valid event calendar settings.');
         }
         $values = $settings + $defaults;
         foreach (['heading', 'organizer'] as $key) {
             if (!is_string($values[$key]) || mb_strlen($values[$key]) > 120 || preg_match('/[\x00-\x1f\x7f]/u', $values[$key])) {
-                throw new \DomainException('Use calendar and organizer names of at most 120 characters.');
+                throw new UserFacingError('Use calendar and organizer names of at most 120 characters.');
             }
             $values[$key] = trim($values[$key]);
         }
         if (!in_array($values['language'], ['en', 'fr'], true) || !in_array($values['timezone'], \DateTimeZone::listIdentifiers(), true)) {
-            throw new \DomainException('Choose a supported calendar language and time zone.');
+            throw new UserFacingError('Choose a supported calendar language and time zone.');
         }
 
         AiModerationSettings::validate($values);
