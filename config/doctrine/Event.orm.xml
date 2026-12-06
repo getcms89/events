@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="Cms89\Events\Domain\Event" table="plugin_events">
+        <indexes>
+            <index name="events_status_starts" columns="status,starts_at"/>
+            <index name="events_organizer_starts" columns="organizer_reference,starts_at"/>
+            <index name="events_cover_asset" columns="cover_asset_id"/>
+        </indexes>
+        <id name="id" type="string" length="32"/>
+        <field name="organizerReference" type="string" length="32" nullable="true"/>
+        <field name="organizerName" type="string" length="160"/>
+        <field name="title" type="string" length="160"/>
+        <field name="description" type="text"/>
+        <field name="location" type="string" length="255"/>
+        <field name="startsAt" type="datetime_immutable"/>
+        <field name="endsAt" type="datetime_immutable" nullable="true"/>
+        <field name="timeUnconfirmed" type="boolean">
+            <options>
+                <option name="default">0</option>
+            </options>
+        </field>
+        <field name="url" type="string" length="2048" nullable="true"/>
+        <field name="coverAssetId" type="string" length="69" nullable="true"/>
+        <field name="coverAlt" type="string" length="255" nullable="true"/>
+        <field name="status" type="string" length="12" enum-type="Cms89\Events\Domain\EventStatus"/>
+        <field name="version" type="integer" version="true">
+            <options>
+                <option name="default">1</option>
+            </options>
+        </field>
+        <field name="updatedAt" type="datetime_immutable"/>
+    </entity>
+</doctrine-mapping>

@@ -19,9 +19,9 @@ final class Cms89EventsBundle extends AbstractBundle implements PluginBundle
     public function prependExtension(ContainerConfigurator $configurator, ContainerBuilder $container): void
     {
         $container->prependExtensionConfig('doctrine', ['orm' => ['mappings' => ['Cms89Events' => [
-            'type' => 'attribute',
+            'type' => 'xml',
             'is_bundle' => false,
-            'dir' => $this->getPath().'/src/Domain',
+            'dir' => $this->getPath().'/config/doctrine',
             'prefix' => 'Cms89\\Events\\Domain',
         ]]]]);
         $container->prependExtensionConfig('framework', ['rate_limiter' => [

@@ -5,60 +5,37 @@ declare(strict_types=1);
 namespace Cms89\Events\Domain;
 
 use App\Shared\Error\UserFacingError;
-use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity]
-#[ORM\Table(name: 'plugin_events')]
-#[ORM\Index(name: 'events_status_starts', columns: ['status', 'starts_at'])]
-#[ORM\Index(name: 'events_organizer_starts', columns: ['organizer_reference', 'starts_at'])]
-#[ORM\Index(name: 'events_cover_asset', fields: ['coverAssetId'])]
 class Event
 {
-    #[ORM\Id]
-    #[ORM\Column(length: 32)]
     private string $id;
 
-    #[ORM\Column(length: 32, nullable: true)]
     private ?string $organizerReference;
 
-    #[ORM\Column(length: 160)]
     private string $organizerName;
 
-    #[ORM\Column(length: 160)]
     private string $title;
 
-    #[ORM\Column(type: 'text')]
     private string $description;
 
-    #[ORM\Column(length: 255)]
     private string $location;
 
-    #[ORM\Column]
     private \DateTimeImmutable $startsAt;
 
-    #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $endsAt;
 
-    #[ORM\Column(options: ['default' => false])]
     private bool $timeUnconfirmed = false;
 
-    #[ORM\Column(length: 2048, nullable: true)]
     private ?string $url;
 
-    #[ORM\Column(length: 69, nullable: true)]
     private ?string $coverAssetId = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
     private ?string $coverAlt = null;
 
-    #[ORM\Column(length: 12, enumType: EventStatus::class)]
     private EventStatus $status;
 
-    #[ORM\Version]
-    #[ORM\Column(type: 'integer', options: ['default' => 1])]
     private int $version = 1;
 
-    #[ORM\Column]
     private \DateTimeImmutable $updatedAt;
 
     public function __construct(
