@@ -1,12 +1,13 @@
 {% extends 'admin/plugin_workspace.html.twig' %}
-{% block title %}{{ 'Events'|trans({}, 'events', language) }}{% endblock %}
+{% block title %}{{ 'Events'|trans({}, 'events', language) }} · CMS89{% endblock %}
 {% block body %}
+    {% set setup = block_setup('events.calendar') %}
     <article class="plugin-workspace" lang="{{ language }}">
         <header class="page-heading">
             <div><h1>{{ 'Events'|trans({}, 'events', language) }}</h1></div>
             <div class="plugin-actions">
                 <a class="button" href="{{ path('admin_events_new', list_context) }}">{{ 'Create an event'|trans({}, 'events', language) }}</a>
-                {% set publicCalendar = placements|first %}
+                {% set publicCalendar = setup.published|first %}
                 {% if plugin.enabled %}<a class="button button-secondary" href="{{ publicCalendar ? publicCalendar.url : path('events_index') }}">{{ 'View calendar'|trans({}, 'events', language) }}</a>{% endif %}
             </div>
         </header>
@@ -43,8 +44,8 @@
                     {{ form_widget(settingsForm) }}
                     <button class="button" type="submit">{{ 'Save settings'|trans({}, 'events', language) }}</button>
                 {{ form_end(settingsForm) }}
-                <p><a class="button button-secondary" href="{{ path('admin_plugin_ai_settings', {pluginId:'events'}|merge(plugin_context)) }}">{{ 'AI moderation settings'|trans({}, 'events', language) }}</a></p>
-                {% include 'admin/_plugin_placements.html.twig' with {placements, language: language} only %}
+                <p class="plugin-settings-link"><a class="button button-secondary" href="{{ path('admin_plugin_ai_settings', {pluginId: 'events'}|merge(plugin_context)) }}">{{ 'AI moderation settings'|trans({}, 'events', language) }}</a></p>
+                {% include 'admin/_plugin_placements.html.twig' with {setup, language} only %}
             </section>
         </div>
     </article>

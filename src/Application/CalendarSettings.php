@@ -35,9 +35,13 @@ final readonly class CalendarSettings
 
     public function organizer(): string
     {
-        $configured = $this->plugins->settings(EventsPlugin::ID)['organizer'];
+        return $this->plugins->settings(EventsPlugin::ID)['organizer'] ?: $this->defaultOrganizer();
+    }
 
-        return $configured ?: mb_substr($this->site->get()->identity['name'], 0, 160);
+    /** Events without an organizer of their own are credited to the site. */
+    public function defaultOrganizer(): string
+    {
+        return mb_substr($this->site->get()->identity['name'], 0, 160);
     }
 
     public function translate(string $message): string

@@ -1,7 +1,7 @@
 {% extends administrator ? 'admin/plugin_workspace.html.twig' : 'public_base.html.twig' %}
 {% set heading = (event ? 'Edit event' : (administrator ? 'Create an event' : 'Propose an event'))|trans({}, 'events', language) %}
 {% set breadcrumb_label = heading %}
-{% block title %}{{ heading }}{% endblock %}
+{% block title %}{{ heading }} · {{ administrator ? 'CMS89' : site_identity().name }}{% endblock %}
 {% block page_styles %}
     {% if administrator %}
         {{ parent() }}

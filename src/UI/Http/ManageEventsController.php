@@ -89,7 +89,7 @@ final class ManageEventsController extends AbstractController
         usort($records, static fn (Event $a, Event $b): int => (EventStatus::Pending === $b->status()) <=> (EventStatus::Pending === $a->status()));
 
         return $this->render('@Cms89Events/admin.html.twig', $this->view() + [
-            'plugin' => $plugin, 'plugin_context' => $this->list->parameters(), 'placements' => $this->pages->placements(EventsPlugin::CALENDAR_BLOCK),
+            'plugin' => $plugin, 'plugin_context' => $this->list->parameters(),
             'settingsForm' => $form->createView(), 'events' => $records, 'counts' => $counts, 'filters' => $query,
             'list_context' => $query->parameters() + $this->list->parameters(),
         ], new Response(status: $form->isSubmitted() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK));

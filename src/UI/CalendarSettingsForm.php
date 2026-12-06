@@ -28,8 +28,8 @@ final class CalendarSettingsForm extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('heading', TextType::class, ['label' => $this->settings->translate('Calendar title'), 'required' => false, 'empty_data' => '', 'constraints' => [new Assert\Length(max: 120)]])
-            ->add('organizer', TextType::class, ['label' => $this->settings->translate('Default organizer'), 'required' => false, 'empty_data' => '', 'constraints' => [new Assert\Length(max: 120)]])
+            ->add('heading', TextType::class, ['label' => $this->settings->translate('Calendar title'), 'attr' => ['placeholder' => $this->settings->translate('Events')], 'required' => false, 'empty_data' => '', 'constraints' => [new Assert\Length(max: 120)]])
+            ->add('organizer', TextType::class, ['label' => $this->settings->translate('Default organizer'), 'attr' => ['placeholder' => $this->settings->defaultOrganizer()], 'required' => false, 'empty_data' => '', 'constraints' => [new Assert\Length(max: 120)]])
             ->add('language', ChoiceType::class, ['label' => $this->settings->translate('Language'), 'choices' => ['English' => 'en', 'Français' => 'fr'], 'choice_translation_domain' => false])
             ->add('timezone', TimezoneType::class, ['label' => $this->settings->translate('Time zone')])
             ->add('version', HiddenType::class, ['constraints' => [new Assert\NotBlank(), new Assert\Regex('/\A\d{1,9}\z/D')]]);
