@@ -19,4 +19,4 @@ Add a cover through the CMS media picker as an administrator, or upload an optio
 
 ## About this repository
 
-This plugin is part of [CMS89](https://github.com/Arvi89/cms89), free software under the GNU General Public License v3.0 or later. It is developed in the CMS89 monorepo, in `packages/events`; this repository is a read-only copy for Composer, so send issues and pull requests to the monorepo.
+This plugin is part of [CMS89](https://github.com/getcms89/cms89), free software under the GNU General Public License v3.0 or later. It is developed in the CMS89 monorepo, in `packages/events`; this repository is a read-only copy for Composer, so send issues and pull requests to the monorepo.
