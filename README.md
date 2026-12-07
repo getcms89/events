@@ -16,3 +16,7 @@ Visitors can browse the next 90 days, today, the weekend or a selected month and
 The public calendar links to **Propose an event**. Signed-in members with a verified account and a published Directory listing assigned to them can submit an event for that business and follow it under **My events**. The proposal page explains how to reach the site's editorial team when no eligible business is attached. New submissions and owner edits wait for editorial approval. Editorial administrators can also manage their own association events directly.
 
 Add a cover through the CMS media picker as an administrator, or upload an optional JPEG, PNG or WebP as a business owner. Event covers use the CMS media library, are retained by CMS content backup operations, and are public only alongside a published event or another published use of the same media. Existing events without covers remain valid.
+
+## About this repository
+
+This plugin is part of [CMS89](https://github.com/Arvi89/cms89), free software under the GNU General Public License v3.0 or later. It is developed in the CMS89 monorepo, in `packages/events`; this repository is a read-only copy for Composer, so send issues and pull requests to the monorepo.
