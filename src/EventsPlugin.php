@@ -4,14 +4,16 @@ declare(strict_types=1);
 
 namespace Cms89\Events;
 
-use Cms89\Cms\Plugins\Contracts\AiModerationSettings;
+use Cms89\Cms\Ai\Contracts\AiUsageDefinition;
+use Cms89\Cms\Ai\Contracts\AiUsageProvider;
 use Cms89\Cms\Plugins\Contracts\PluginDefinition;
 use Cms89\Cms\Plugins\Contracts\PluginProvider;
 use Cms89\Cms\Shared\Error\UserFacingError;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
 #[AutoconfigureTag('cms89.plugin')]
-final readonly class EventsPlugin implements PluginProvider
+#[AutoconfigureTag('app.plugin_ai_usage')]
+final readonly class EventsPlugin implements PluginProvider, AiUsageProvider
 {
     public const string ID = 'events';
     public const string CALENDAR_BLOCK = 'events.calendar';
@@ -28,9 +30,14 @@ final readonly class EventsPlugin implements PluginProvider
         );
     }
 
+    public function aiUsage(): AiUsageDefinition
+    {
+        return new AiUsageDefinition(self::ID, 'Advice on pending submissions');
+    }
+
     public function normalizeSettings(array $settings): array
     {
-        $defaults = ['heading' => '', 'organizer' => '', 'language' => 'en', 'timezone' => 'UTC'] + AiModerationSettings::DEFAULTS;
+        $defaults = ['heading' => '', 'organizer' => '', 'language' => 'en', 'timezone' => 'UTC'];
         if ([] !== array_diff_key($settings, $defaults)) {
             throw new UserFacingError('Choose valid event calendar settings.');
         }
@@ -44,8 +51,6 @@ final readonly class EventsPlugin implements PluginProvider
         if (!in_array($values['language'], ['en', 'fr'], true) || !in_array($values['timezone'], \DateTimeZone::listIdentifiers(), true)) {
             throw new UserFacingError('Choose a supported calendar language and time zone.');
         }
-
-        AiModerationSettings::validate($values);
 
         return $values;
     }
