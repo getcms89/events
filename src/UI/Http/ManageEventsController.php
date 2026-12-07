@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Cms89\Events\UI\Http;
 
-use App\Content\Contracts\BlockPage;
-use App\Content\Contracts\BlockPages;
-use App\Identity\Contracts\CurrentIdentity;
-use App\Plugins\Contracts\PluginConflict;
-use App\Plugins\Contracts\PluginListContext;
-use App\Plugins\Contracts\PluginManager;
-use App\Shared\Error\UserFacingError;
+use Cms89\Cms\Content\Contracts\BlockPage;
+use Cms89\Cms\Content\Contracts\BlockPages;
+use Cms89\Cms\Identity\Contracts\CurrentIdentity;
+use Cms89\Cms\Plugins\Contracts\PluginConflict;
+use Cms89\Cms\Plugins\Contracts\PluginListContext;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Shared\Error\UserFacingError;
 use Cms89\Events\Application\CalendarSettings;
 use Cms89\Events\Application\DirectoryOrganizers;
 use Cms89\Events\Application\EventCoverMedia;
@@ -155,7 +155,7 @@ final class ManageEventsController extends AbstractController
         $this->ensureEnabled();
         $mount = $this->mount($pageSlug);
         if (!$this->isGranted('ROLE_USER')) {
-            return $this->redirectToRoute('app_login', ['_target_path' => $this->submissionUrl($mount)], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('cms89_login', ['_target_path' => $this->submissionUrl($mount)], Response::HTTP_SEE_OTHER);
         }
 
         $organizers = $this->directory->owned();

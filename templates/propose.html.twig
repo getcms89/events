@@ -1,4 +1,4 @@
-{% extends 'public_base.html.twig' %}
+{% extends '@cms/public_base.html.twig' %}
 {% set heading = 'Propose an event'|trans({}, 'events', language) %}
 {% set breadcrumb_label = heading %}
 {% block title %}{{ heading }} · {{ site_identity().name }}{% endblock %}
@@ -17,7 +17,7 @@
                             <a class="button" href="{{ submissionUrl }}">{{ 'Start your submission'|trans({}, 'events', language) }}</a>
                             <a class="text-link" href="{{ path('events_mine') }}">{{ 'My events'|trans({}, 'events', language) }}</a>
                         {% elseif not is_granted('ROLE_USER') %}
-                            <a class="button" href="{{ path('app_login', {_target_path: submissionUrl}) }}">{{ 'Sign in to submit'|trans({}, 'events', language) }}</a>
+                            <a class="button" href="{{ path('cms89_login', {_target_path: submissionUrl}) }}">{{ 'Sign in to submit'|trans({}, 'events', language) }}</a>
                         {% else %}
                             <p>{{ 'No published business is linked to your account. Ask the site team to link your directory listing.'|trans({}, 'events', language) }}</p>
                             <a class="text-link" href="{{ path('member_account') }}">{{ 'My account'|trans({}, 'events', language) }}</a>
@@ -41,6 +41,6 @@
     {% set fallback %}<article class="reading events-page">{{ header }}{{ content }}</article>{% endset %}
     {{ theme_render('page', {
         page: {title: heading, slug: 'event-proposal', showTitle: true, showDate: false, isHomepage: false, publishedAt: '', publishedDate: ''},
-        urls: {home: path('app_home')}
+        urls: {home: path('cms89_home')}
     }, {backLink: '', header: header, content: content}, fallback) }}
 {% endblock %}

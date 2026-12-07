@@ -1,11 +1,11 @@
-{% extends administrator ? 'admin/plugin_workspace.html.twig' : 'public_base.html.twig' %}
+{% extends administrator ? '@cms/admin/plugin_workspace.html.twig' : '@cms/public_base.html.twig' %}
 {% set heading = (event ? 'Edit event' : (administrator ? 'Create an event' : 'Propose an event'))|trans({}, 'events', language) %}
 {% set breadcrumb_label = heading %}
 {% block title %}{{ heading }} · {{ administrator ? 'CMS89' : site_identity().name }}{% endblock %}
 {% block page_styles %}
     {% if administrator %}
         {{ parent() }}
-        <link rel="stylesheet" href="{{ asset('editor/editor.css') }}">
+        <link rel="stylesheet" href="{{ asset('bundles/cms89cms/editor/editor.css') }}">
     {% endif %}
 {% endblock %}
 {% block body %}
@@ -98,9 +98,9 @@
         {% set fallback %}<article class="reading events-page">{{ header }}{{ content }}</article>{% endset %}
         {{ theme_render('page', {
             page: {title: heading, slug: 'event-form', showTitle: true, showDate: false, isHomepage: false, publishedAt: '', publishedDate: ''},
-            urls: {home: path('app_home')}
+            urls: {home: path('cms89_home')}
         }, {backLink: '', header: header, content: content}, fallback) }}
     {% endif %}
     <script type="module" src="{{ asset('bundles/cms89events/schedule.js') }}"></script>
-    {% if administrator %}<script type="module" src="{{ asset('editor/editor.js') }}"></script>{% endif %}
+    {% if administrator %}<script type="module" src="{{ asset('bundles/cms89cms/editor/editor.js') }}"></script>{% endif %}
 {% endblock %}

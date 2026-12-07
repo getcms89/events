@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Cms89\Events\Application;
 
-use App\Plugins\Contracts\PluginManager;
-use App\Site\Contracts\SiteConfiguration;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Site\Contracts\SiteConfiguration;
 use Cms89\Events\EventsPlugin;
 use Symfony\Contracts\Translation\TranslatorInterface;
 

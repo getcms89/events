@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Cms89\Events\UI;
 
-use App\Shared\Error\UserFacingError;
+use Cms89\Cms\Shared\Error\UserFacingError;
 use Cms89\Events\Domain\EventCover;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;

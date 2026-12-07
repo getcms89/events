@@ -1,5 +1,5 @@
-{% extends 'public_base.html.twig' %}
-{% import '_seo.html.twig' as seo %}
+{% extends '@cms/public_base.html.twig' %}
+{% import '@cms/_seo.html.twig' as seo %}
 {% set breadcrumb_label = details.title %}
 {% block title %}{{ details.title }} · {{ site_identity().name }}{% endblock %}
 {% block page_meta %}
@@ -48,6 +48,6 @@
     {% set fallback %}<article class="reading events-page">{{ header }}{{ content }}</article>{% endset %}
     {{ theme_render('page', {
         page: {title: details.title, slug: 'event-detail', showTitle: true, showDate: false, isHomepage: false, publishedAt: '', publishedDate: ''},
-        urls: {home: path('app_home')}
+        urls: {home: path('cms89_home')}
     }, {backLink: '', header: header, content: content}, fallback) }}
 {% endblock %}

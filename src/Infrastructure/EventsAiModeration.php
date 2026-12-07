@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Cms89\Events\Infrastructure;
 
-use App\Plugins\Contracts\AiModerationSubject;
-use App\Plugins\Contracts\AiModerationSubmission;
-use App\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Plugins\Contracts\AiModerationSubject;
+use Cms89\Cms\Plugins\Contracts\AiModerationSubmission;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
 use Cms89\Events\Domain\Events;
 use Cms89\Events\Domain\EventStatus;
 use Cms89\Events\EventsPlugin;

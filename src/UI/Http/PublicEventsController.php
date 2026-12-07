@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Cms89\Events\UI\Http;
 
-use App\Content\Contracts\BlockPage;
-use App\Content\Contracts\BlockPages;
-use App\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Content\Contracts\BlockPage;
+use Cms89\Cms\Content\Contracts\BlockPages;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
 use Cms89\Events\Application\Calendar;
 use Cms89\Events\Application\CalendarSettings;
 use Cms89\Events\Application\MonthQuery;

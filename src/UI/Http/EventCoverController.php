@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Cms89\Events\UI\Http;
 
-use App\Media\Contracts\ImageVariants;
-use App\Media\Contracts\MediaLibrary;
-use App\Plugins\Contracts\PluginManager;
-use App\Shared\Error\UserFacingError;
+use Cms89\Cms\Media\Contracts\ImageVariants;
+use Cms89\Cms\Media\Contracts\MediaLibrary;
+use Cms89\Cms\Plugins\Contracts\PluginManager;
+use Cms89\Cms\Shared\Error\UserFacingError;
 use Cms89\Events\Application\DirectoryOrganizers;
 use Cms89\Events\Domain\Events;
 use Cms89\Events\EventsPlugin;

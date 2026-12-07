@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Cms89\Events\UI;
 
-use App\Content\Contracts\BlockPresentation;
-use App\Content\Contracts\DynamicBlockRenderer;
+use Cms89\Cms\Content\Contracts\BlockPresentation;
+use Cms89\Cms\Content\Contracts\DynamicBlockRenderer;
 use Cms89\Events\Application\Calendar;
 use Cms89\Events\Application\MonthQuery;
 use Cms89\Events\EventsPlugin;

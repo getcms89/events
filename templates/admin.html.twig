@@ -1,4 +1,4 @@
-{% extends 'admin/plugin_workspace.html.twig' %}
+{% extends '@cms/admin/plugin_workspace.html.twig' %}
 {% block title %}{{ 'Events'|trans({}, 'events', language) }} · CMS89{% endblock %}
 {% block body %}
     {% set setup = block_setup('events.calendar') %}
@@ -45,7 +45,7 @@
                     <button class="button" type="submit">{{ 'Save settings'|trans({}, 'events', language) }}</button>
                 {{ form_end(settingsForm) }}
                 <p class="plugin-settings-link"><a class="button button-secondary" href="{{ path('admin_plugin_ai_settings', {pluginId: 'events'}|merge(plugin_context)) }}">{{ 'AI moderation settings'|trans({}, 'events', language) }}</a></p>
-                {% include 'admin/_plugin_placements.html.twig' with {setup, language} only %}
+                {% include '@cms/admin/_plugin_placements.html.twig' with {setup, language} only %}
             </section>
         </div>
     </article>
