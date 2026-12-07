@@ -21,7 +21,7 @@ final readonly class EventsPlugin implements PluginProvider
         return new PluginDefinition(
             id: self::ID,
             name: 'Events',
-            version: '2.0.0', apiVersion: 3,
+            package: 'cms89/events', apiVersion: 3,
             description: 'Publish an illustrated event calendar and review proposals from directory owners.',
             settingsRoute: 'admin_events',
             stylesheets: ['bundles/cms89events/events.css'],
