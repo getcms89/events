@@ -285,7 +285,7 @@ final class ManageEventsController extends AbstractController
         $calendarUrl = $mount->url ?? $this->calendarUrl();
         $contact = null;
         if ($this->plugins->isEnabled('contact-form')) {
-            $contact = $this->pages->placements('contact.form')[0]->url ?? $this->generateUrl('contact_form');
+            $contact = $this->pages->placements('contact.form')[0]->url ?? null;
         }
 
         return $this->render('@Cms89Events/propose.html.twig', $this->view() + [
